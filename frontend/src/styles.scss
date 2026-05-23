@@ -1,0 +1,153 @@
+// ============================================================
+// Nexus Dashboard - Global Styles
+// Dark/Light SaaS theme with CSS custom properties
+// ============================================================
+
+@use '@angular/material' as mat;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// ── Angular Material Theme Setup ─────────────────────────────
+$nexus-primary: mat.define-palette(mat.$indigo-palette, 500);
+$nexus-accent:  mat.define-palette(mat.$cyan-palette, A200);
+$nexus-warn:    mat.define-palette(mat.$red-palette);
+
+$nexus-theme: mat.define-dark-theme((
+  color: (
+    primary: $nexus-primary,
+    accent: $nexus-accent,
+    warn: $nexus-warn
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Plus Jakarta Sans, sans-serif'
+  ),
+  density: 0
+));
+
+@include mat.all-component-themes($nexus-theme);
+
+// ── CSS Custom Properties ─────────────────────────────────────
+:root {
+  --nexus-bg:          #0d1117;
+  --nexus-surface:     #161b22;
+  --nexus-surface-2:   #21262d;
+  --nexus-border:      #30363d;
+  --nexus-text:        #e6edf3;
+  --nexus-text-muted:  #8b949e;
+  --nexus-primary:     #58a6ff;
+  --nexus-accent:      #3fb950;
+  --nexus-warn:        #f85149;
+  --nexus-admin-badge: #d2a8ff;
+  --nexus-radius:      8px;
+  --nexus-shadow:      0 8px 24px rgba(0, 0, 0, 0.4);
+  --sidebar-width:     240px;
+  --header-height:     64px;
+  --font-mono:         'JetBrains Mono', monospace;
+}
+
+// ── Reset & Base ──────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--nexus-bg);
+  color: var(--nexus-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+// ── Material Overrides ────────────────────────────────────────
+.mat-mdc-card {
+  background: var(--nexus-surface) !important;
+  border: 1px solid var(--nexus-border) !important;
+  border-radius: var(--nexus-radius) !important;
+  box-shadow: none !important;
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: var(--nexus-surface-2) !important;
+}
+
+.mat-mdc-header-cell {
+  color: var(--nexus-text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-bottom-color: var(--nexus-border) !important;
+}
+
+.mat-mdc-cell {
+  border-bottom-color: var(--nexus-border) !important;
+  color: var(--nexus-text) !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mdc-text-field--filled {
+  background: var(--nexus-surface-2) !important;
+  border-radius: var(--nexus-radius) var(--nexus-radius) 0 0 !important;
+}
+
+// ── Utility Classes ───────────────────────────────────────────
+.text-muted  { color: var(--nexus-text-muted); }
+.text-primary { color: var(--nexus-primary); }
+.text-accent  { color: var(--nexus-accent); }
+.font-mono    { font-family: var(--font-mono); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  &.badge-active    { background: rgba(63, 185, 80, 0.15); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.3); }
+  &.badge-inactive  { background: rgba(139, 148, 158, 0.15); color: #8b949e; border: 1px solid rgba(139, 148, 158, 0.3); }
+  &.badge-pending   { background: rgba(210, 153, 34, 0.15); color: #d29922; border: 1px solid rgba(210, 153, 34, 0.3); }
+  &.badge-suspended { background: rgba(248, 81, 73, 0.15); color: #f85149; border: 1px solid rgba(248, 81, 73, 0.3); }
+  &.badge-admin     { background: rgba(210, 168, 255, 0.15); color: #d2a8ff; border: 1px solid rgba(210, 168, 255, 0.3); }
+  &.badge-user      { background: rgba(88, 166, 255, 0.15); color: #58a6ff; border: 1px solid rgba(88, 166, 255, 0.3); }
+}
+
+.access-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+
+  &.access-admin  { background: rgba(210, 168, 255, 0.12); color: #d2a8ff; }
+  &.access-write  { background: rgba(88, 166, 255, 0.12); color: #58a6ff; }
+  &.access-read   { background: rgba(63, 185, 80, 0.12); color: #3fb950; }
+  &.access-none   { background: rgba(139, 148, 158, 0.12); color: #8b949e; }
+}
+
+// ── Animations ────────────────────────────────────────────────
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+
+// ── Scrollbar ─────────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--nexus-border); border-radius: 3px; }

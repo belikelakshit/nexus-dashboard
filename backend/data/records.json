@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rec001",
+    "name": "Project Nexus Core",
+    "accessLevel": "admin",
+    "status": "active",
+    "createdAt": "2024-01-20T08:00:00.000Z",
+    "ownerId": "u001",
+    "description": "Core infrastructure configuration and deployment records"
+  },
+  {
+    "id": "rec002",
+    "name": "API Gateway Config",
+    "accessLevel": "write",
+    "status": "active",
+    "createdAt": "2024-02-05T10:30:00.000Z",
+    "ownerId": "u001",
+    "description": "API gateway routing rules and rate limiting policies"
+  },
+  {
+    "id": "rec003",
+    "name": "User Analytics Pipeline",
+    "accessLevel": "read",
+    "status": "pending",
+    "createdAt": "2024-02-18T14:15:00.000Z",
+    "ownerId": "u002",
+    "description": "Data pipeline for user behavior analytics and reporting"
+  },
+  {
+    "id": "rec004",
+    "name": "Auth Service Module",
+    "accessLevel": "admin",
+    "status": "active",
+    "createdAt": "2024-03-01T09:00:00.000Z",
+    "ownerId": "u001",
+    "description": "JWT authentication and role-based access control service"
+  },
+  {
+    "id": "rec005",
+    "name": "Dashboard UI Components",
+    "accessLevel": "write",
+    "status": "active",
+    "createdAt": "2024-03-10T11:30:00.000Z",
+    "ownerId": "u003",
+    "description": "Reusable Angular Material component library for dashboards"
+  },
+  {
+    "id": "rec006",
+    "name": "Notification Service",
+    "accessLevel": "read",
+    "status": "suspended",
+    "createdAt": "2024-03-22T15:00:00.000Z",
+    "ownerId": "u002",
+    "description": "Real-time push notification and email alert system"
+  },
+  {
+    "id": "rec007",
+    "name": "Data Warehouse ETL",
+    "accessLevel": "none",
+    "status": "inactive",
+    "createdAt": "2024-04-01T08:45:00.000Z",
+    "ownerId": "u004",
+    "description": "Extract-transform-load pipeline for data warehousing"
+  },
+  {
+    "id": "rec008",
+    "name": "CI/CD Pipeline Config",
+    "accessLevel": "write",
+    "status": "active",
+    "createdAt": "2024-04-10T10:00:00.000Z",
+    "ownerId": "u001",
+    "description": "GitHub Actions workflows and deployment automation scripts"
+  },
+  {
+    "id": "rec009",
+    "name": "Security Audit Logs",
+    "accessLevel": "admin",
+    "status": "active",
+    "createdAt": "2024-04-15T13:30:00.000Z",
+    "ownerId": "u001",
+    "description": "Security event logging and compliance audit trail"
+  },
+  {
+    "id": "rec010",
+    "name": "Mobile App Backend",
+    "accessLevel": "read",
+    "status": "pending",
+    "createdAt": "2024-04-20T16:00:00.000Z",
+    "ownerId": "u005",
+    "description": "REST API endpoints for iOS and Android mobile clients"
+  }
+]
